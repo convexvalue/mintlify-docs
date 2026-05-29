@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
-  "name": "cvforge docs",
+  "name": "cvforge",
   "description": "User documentation for building custom options apps with cvforge.",
   "colors": {
     "primary": "#3A82F7",
