@@ -47,6 +47,14 @@
         ]
       },
       {
+        "group": "Product updates",
+        "icon": "sparkles",
+        "expanded": true,
+        "pages": [
+          "changelog"
+        ]
+      },
+      {
         "group": "Build apps",
         "icon": "hammer",
         "expanded": true,
