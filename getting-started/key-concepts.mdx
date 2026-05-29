@@ -1,0 +1,52 @@
+---
+title: Key concepts
+description: Understand apps, agents, previews, sessions, and data in cvforge.
+---
+
+## App
+
+An app is a local single-page HTML tool. The app's main file is `index.html`.
+
+Examples:
+
+- A gamma exposure chart.
+- An implied-volatility surface.
+- A volume-versus-open-interest scanner.
+- A payoff diagram with editable inputs.
+
+## Agent
+
+An agent is the coding assistant that edits the app. cvforge supports Claude Code and Codex.
+
+You choose an agent when you create an app. You can switch agents later from the workspace, but switching starts a fresh agent session.
+
+## Workspace
+
+The workspace is the split view where you build an app.
+
+- The left pane runs the agent terminal.
+- The right pane shows the live preview.
+- The preview reloads when files change.
+- Runtime errors appear in a banner over the preview.
+
+## Preview-only mode
+
+When you open an existing app from **Your apps**, cvforge usually opens it in preview-only mode. This lets you use the app without starting an idle agent process.
+
+Click the sidebar button to show the code pane again.
+
+## Session
+
+A session is the agent's conversation history for an app. cvforge can continue the most recent session, start a new session, or resume a specific previous session.
+
+If the latest session was modified within the last 7 days, cvforge tries to continue it when you reopen the app with the agent.
+
+## Options data
+
+Generated apps call live US options data through `window.cvApi`. The browser does not receive your API key. A local preview server proxies requests and injects credentials.
+
+Agents can also inspect data during development through MCP tools.
+
+## Directory
+
+The app directory is where cvforge users share apps. Publishing uploads the app's `index.html` and metadata. It does not upload your API key, local logs, agent configs, or other local state.

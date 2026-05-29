@@ -1,0 +1,88 @@
+---
+title: Runtime API
+description: Use window.cvApi inside generated cvforge apps.
+---
+
+Generated apps call options data through `window.cvApi`.
+
+<Warning>
+  Use these exact signatures. Passing an object to `chain` instead of a symbol string throws a TypeError.
+</Warning>
+
+## Chain
+
+Fetch the option chain for one underlying.
+
+```js
+const data = await window.cvApi.chain("SPY");
+```
+
+Pass a fields array to control the returned values:
+
+```js
+const data = await window.cvApi.chain("SPY", [
+  "expiration_date",
+  "strike_price",
+  "contract_type",
+  "implied_volatility",
+  "delta",
+  "bid",
+  "ask"
+]);
+```
+
+The chain response is grouped by expiration. Each strike row contains the strike price, call values, and put values in the requested field order.
+
+## Screen
+
+Run a cross-symbol screen.
+
+```js
+const result = await window.cvApi.screen({
+  columns: [
+    "ticker",
+    "underlying_ticker",
+    "implied_volatility",
+    "open_interest"
+  ],
+  filters: [
+    { field: "underlying_ticker", op: "eq", value: "SPY" },
+    { field: "open_interest", op: "gt", value: 1000 }
+  ],
+  sort: [{ field: "implied_volatility", direction: "desc" }],
+  limit: 100
+});
+```
+
+`filters` is required. Use an empty array when you do not want filters:
+
+```js
+const result = await window.cvApi.screen({
+  columns: ["ticker", "underlying_ticker", "day_volume"],
+  filters: [],
+  limit: 50
+});
+```
+
+The screen response includes `columns`, `rows`, and `row_count`.
+
+## Query
+
+Run read-only SQL when `chain` or `screen` does not fit.
+
+```js
+const rows = await window.cvApi.query(
+  "SELECT DISTINCT underlying_ticker FROM options_snapshots LIMIT 50"
+);
+```
+
+Prefer `chain` and `screen` for most apps. Use SQL for custom exploration or aggregations.
+
+## Defensive rendering
+
+Generated apps should handle empty or unexpected data without crashing:
+
+- Check arrays before indexing.
+- Use optional chaining in event handlers.
+- Show an empty state when no rows match.
+- Validate fields before passing data into a chart.

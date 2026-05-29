@@ -1,0 +1,63 @@
+---
+title: Agent setup
+description: Install and configure Claude Code or Codex for cvforge.
+---
+
+cvforge uses a local coding agent to edit each app. You can use Claude Code, Codex, or both.
+
+## Requirements
+
+- The agent CLI must be installed on your machine.
+- The agent command must be discoverable on `PATH`, or you must set a saved path in cvforge.
+- The agent must be signed in or configured according to the provider's CLI requirements.
+
+## Check agent status
+
+<Steps>
+  <Step title="Open Settings">
+    Click the gear icon from **Your apps**.
+  </Step>
+  <Step title="Review Agents">
+    The **Agents** section shows whether cvforge can resolve **Claude Code** and **Codex**.
+  </Step>
+  <Step title="Set a manual path if needed">
+    If an agent is not found, click **Set path...** and choose the agent executable.
+  </Step>
+  <Step title="Clear stale paths">
+    If a saved path points to an old install, click **Clear** and rescan.
+  </Step>
+</Steps>
+
+## Use cvforge shell
+
+The **Shell** button on **Your apps** opens a cvforge-managed terminal. Use it to check your shell environment and agent installs.
+
+The shell includes tabs for:
+
+- **Shell**: Your default shell in the cvforge shell workspace.
+- **Claude**: Launches Claude Code directly.
+- **Codex**: Launches Codex directly.
+
+The side panel can rescan agents, run version checks, locate executables, and clear saved paths.
+
+## Common checks
+
+Run these commands in **Shell** if an agent is not found:
+
+```bash
+command -v claude && claude --version
+command -v codex && codex --version
+```
+
+On Windows, use:
+
+```powershell
+where.exe claude
+where.exe codex
+```
+
+## If an app fails to start
+
+If the workspace says cvforge failed to start the app, use the recovery buttons on that screen. You can locate the agent manually or clear the saved path.
+
+See [Agent not found](/troubleshooting/agent-not-found) for the full troubleshooting flow.

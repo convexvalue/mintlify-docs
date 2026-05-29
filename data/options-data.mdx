@@ -1,0 +1,50 @@
+---
+title: Options data
+description: Understand how generated apps use ConvexValue options data.
+---
+
+cvforge apps run on live US equity options data from ConvexValue.
+
+## Data access paths
+
+cvforge gives agents and generated apps two ways to reach the same data:
+
+- During development, the agent can inspect data through MCP tools.
+- At runtime, the app calls `window.cvApi` from `index.html`.
+
+The runtime API is exposed by `cv-bootstrap.js`, which cvforge adds to every app.
+
+## Credentials
+
+Your API key is not available to browser code. Generated apps call a same-origin local preview server, and that server forwards requests with your credentials.
+
+Do not add authorization headers to generated apps. Do not fetch `tap.convexvalue.com` directly from browser code.
+
+## Common datasets
+
+Generated apps commonly use:
+
+- Full option chains for one underlying.
+- Cross-symbol screeners.
+- Read-only SQL queries for custom analysis.
+
+## Default chain fields
+
+If an app calls `window.cvApi.chain("SPY")` without fields, cvforge requests a useful default set:
+
+- `expiration_date`
+- `strike_price`
+- `contract_type`
+- `implied_volatility`
+- `delta`
+- `gamma`
+- `theta`
+- `vega`
+- `bid`
+- `ask`
+- `midpoint`
+- `open_interest`
+- `day_volume`
+- `underlying_price`
+
+See [Runtime API](/data/runtime-api) for exact call signatures.

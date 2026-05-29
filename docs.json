@@ -1,12 +1,12 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
-  "name": "Product Guide",
-  "description": "Step-by-step guides for every product—platform setup, analytics, and integrations in one place.",
+  "name": "cvforge docs",
+  "description": "User documentation for building custom options apps with cvforge.",
   "colors": {
-    "primary": "#166E3F",
-    "light": "#26BD6C",
-    "dark": "#166E3F"
+    "primary": "#3A82F7",
+    "light": "#06B6D4",
+    "dark": "#3A82F7"
   },
   "favicon": "/favicon.ico",
   "icons": {
@@ -27,51 +27,65 @@
           "href": "/"
         },
         {
-          "anchor": "Changelog",
-          "icon": "scroll-text",
-          "href": "https://www.mintlify.com/docs/changelog"
-        },
-        {
-          "anchor": "Help",
+          "anchor": "Support",
           "icon": "life-buoy",
-          "href": "https://www.mintlify.com/docs/contact-support"
+          "href": "mailto:jb@convexvalue.com"
         }
       ]
     },
     "directory": "card",
     "groups": [
       {
-        "group": "Platform",
-        "icon": "layers",
+        "group": "Get started",
+        "icon": "rocket",
         "expanded": true,
         "pages": [
-          "platform/quickstart",
-          "platform/key-concepts",
-          "platform/configuration/settings",
-          "platform/configuration/user-management",
-          "platform/administration/roles-permissions"
+          "getting-started/quickstart",
+          "getting-started/sign-in",
+          "getting-started/agent-setup",
+          "getting-started/key-concepts"
         ]
       },
       {
-        "group": "Analytics",
-        "icon": "chart-bar",
+        "group": "Build apps",
+        "icon": "hammer",
         "expanded": true,
         "pages": [
-          "analytics/quickstart",
-          "analytics/connect-data",
-          "analytics/dashboards/create-dashboard",
-          "analytics/reports/scheduled-reports"
+          "apps/create-app",
+          "apps/workspace",
+          "apps/prompts",
+          "apps/manage-apps"
         ]
       },
       {
-        "group": "Integrations",
-        "icon": "plug",
+        "group": "Options data",
+        "icon": "database",
         "expanded": true,
         "pages": [
-          "integrations/quickstart",
-          "integrations/authentication",
-          "integrations/connectors/crm",
-          "integrations/webhooks/configure"
+          "data/options-data",
+          "data/runtime-api",
+          "data/supported-symbols"
+        ]
+      },
+      {
+        "group": "Share apps",
+        "icon": "share-2",
+        "expanded": true,
+        "pages": [
+          "directory/app-directory",
+          "directory/publish-apps",
+          "directory/download-apps"
+        ]
+      },
+      {
+        "group": "Account and settings",
+        "icon": "settings",
+        "expanded": true,
+        "pages": [
+          "settings/account",
+          "settings/privacy-updates",
+          "troubleshooting/agent-not-found",
+          "troubleshooting/preview-errors"
         ]
       }
     ]
@@ -84,14 +98,11 @@
     "links": [],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "Contact support",
+      "href": "mailto:jb@convexvalue.com"
     }
   },
   "footer": {
-    "socials": {
-      "x": "https://x.com/yourcompany",
-      "linkedin": "https://linkedin.com/company/yourcompany"
-    }
+    "socials": {}
   }
 }

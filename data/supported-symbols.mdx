@@ -1,0 +1,39 @@
+---
+title: Supported symbols
+description: Use equity, ETF, and index symbols in cvforge apps.
+---
+
+cvforge supports major US equities and ETFs with listed options.
+
+## Common symbols
+
+Good first symbols include:
+
+- `SPY`
+- `QQQ`
+- `IWM`
+- `AAPL`
+- `MSFT`
+- `NVDA`
+- `TSLA`
+
+## Index symbols
+
+Use the `I:` prefix for index underlyings.
+
+| Underlying | cvforge symbol |
+| --- | --- |
+| SPX | `I:SPX` |
+| VIX | `I:VIX` |
+| NDX | `I:NDX` |
+| RUT | `I:RUT` |
+
+Use the prefixed symbol in runtime calls:
+
+```js
+const data = await window.cvApi.chain("I:SPX");
+```
+
+## If a symbol returns no data
+
+Try a more liquid underlying first, such as `SPY`, `QQQ`, or `AAPL`. For index products, confirm that you used the `I:` prefix.

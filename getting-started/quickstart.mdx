@@ -1,0 +1,57 @@
+---
+title: Quickstart
+sidebarTitle: Quickstart
+description: Create your first cvforge app and iterate with a coding agent.
+---
+
+cvforge lets you build a local options app from a plain English prompt. You sign in, create an app, choose Claude Code or Codex, and work in a split workspace with the agent on the left and a live preview on the right.
+
+## Before you begin
+
+- Install cvforge for your operating system.
+- Have access to your cvforge account email.
+- Install at least one supported coding agent: Claude Code or Codex.
+- Sign in to the agent CLI outside cvforge if the agent requires it.
+
+<Note>
+  cvforge provisions your ConvexValue data API key during sign-in. You do not need to paste data credentials into generated apps.
+</Note>
+
+## Create your first app
+
+<Steps>
+  <Step title="Sign in">
+    Open cvforge and sign in with an activation code or your password. cvforge saves your session and data API key in the local secret store.
+  </Step>
+  <Step title="Create an app">
+    From **Your apps**, click **+ New app**. Enter a name such as `SPY gamma dashboard` or `IV surface`.
+  </Step>
+  <Step title="Choose an agent">
+    Click **Create with Codex** or **Create with Claude Code**. cvforge opens the workspace and starts the selected agent in the app directory.
+  </Step>
+  <Step title="Prompt the agent">
+    Ask for a specific options tool. For example: `Build a live SPY gamma by strike chart with calls and puts separated.`
+  </Step>
+  <Step title="Review the preview">
+    The preview reloads when the agent saves `index.html`. Ask for changes in plain English until the app matches your workflow.
+  </Step>
+</Steps>
+
+## Good first prompts
+
+- `Build a live IV surface for AAPL using expiration, strike, and implied volatility.`
+- `Create a scanner for options where day volume is greater than open interest.`
+- `Plot SPY gamma by strike and add a control to switch expirations.`
+- `Build an iron condor payoff view for SPY with editable strikes and premiums.`
+
+## What cvforge creates
+
+Each app is a local folder with an `index.html` file and support files for the agent, MCP server, preview runtime, and metadata. The generated app runs in the preview and calls `window.cvApi` for options data.
+
+The agent is instructed to edit `index.html` only. That keeps apps portable and avoids build steps.
+
+## Next steps
+
+- Set up agents in [Agent setup](/getting-started/agent-setup).
+- Learn the workspace in [Use the workspace](/apps/workspace).
+- Review the data API in [Runtime API](/data/runtime-api).

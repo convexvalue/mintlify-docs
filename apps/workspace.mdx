@@ -1,0 +1,47 @@
+---
+title: Use the workspace
+description: Work with the agent pane, live preview, sessions, and preview tools.
+---
+
+The workspace is where you build and use an app. It combines a terminal for the selected agent with a live preview of the generated app.
+
+## Layout
+
+- The left pane is the agent terminal.
+- The right pane is the live preview.
+- The app title appears in the preview header.
+- Preview tools appear in the top-right corner.
+
+## Preview tools
+
+Use the preview header buttons to:
+
+- Open the preview in your external browser.
+- Open DevTools for the preview.
+- Reload the preview.
+- Hide or show the agent pane.
+
+When you hide the agent pane, cvforge stops the agent process. The app keeps running in preview-only mode.
+
+## Agent controls
+
+The agent header includes:
+
+- **Agent selector**: Switch between Claude Code and Codex.
+- **Session selector**: Start a new session, continue the latest session, or resume a specific session.
+
+Switching agents starts a fresh session because session history is agent-specific.
+
+## Reopen an app
+
+From **Your apps**, click an existing app to open it in preview-only mode. Use this when you want to use the app without starting the agent.
+
+Open the app menu and choose **Open with coding agent** when you want to continue editing immediately.
+
+## Runtime errors
+
+If the app throws an error, cvforge shows a banner above the preview.
+
+In workspace mode, click **Tell Claude** or **Tell codex** to paste a concise error report into the agent terminal. In preview-only mode, click **Open code to fix** first.
+
+See [Preview errors](/troubleshooting/preview-errors) for details.

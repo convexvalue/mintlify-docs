@@ -1,0 +1,70 @@
+---
+title: Prompting guide
+description: Write prompts that produce useful options apps.
+---
+
+cvforge works best when your prompt describes the trading view you want, not the implementation details.
+
+## Prompt structure
+
+Use this pattern:
+
+```text
+Build a [type of tool] for [symbol or universe] that shows [metrics].
+Add [filters or controls]. Make it easy to compare [important dimension].
+```
+
+## Examples
+
+```text
+Build an options scanner for US equities where day volume is greater than
+open interest. Show ticker, expiration, strike, type, bid, ask, IV, volume,
+and open interest. Sort by volume descending.
+```
+
+```text
+Create a live IV term structure chart for NVDA. Plot expiration on the x-axis
+and at-the-money implied volatility on the y-axis. Add a symbol input.
+```
+
+```text
+Build a SPY skew dashboard. Let me choose an expiration, then plot IV by delta
+for calls and puts. Include a table of the contracts used in the chart.
+```
+
+## Iterate in small steps
+
+After the first version works, ask for one change at a time:
+
+- `Add a dark mode toggle.`
+- `Add an expiration dropdown.`
+- `Color rows where volume is greater than open interest.`
+- `Add a CSV download button for the current table.`
+
+Small changes are easier for the agent to verify in the live preview.
+
+## Mention symbol formats
+
+Use normal tickers for equities and ETFs, such as `SPY`, `QQQ`, `AAPL`, and `NVDA`.
+
+Use the `I:` prefix for index underlyings:
+
+- `I:SPX`
+- `I:VIX`
+- `I:NDX`
+- `I:RUT`
+
+## Avoid vague prompts
+
+Instead of:
+
+```text
+Make a good options dashboard.
+```
+
+Use:
+
+```text
+Make a dashboard for SPY that shows IV by expiration, gamma by strike, and a
+table of the highest volume contracts. Add controls for expiration and option type.
+```

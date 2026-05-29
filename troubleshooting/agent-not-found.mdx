@@ -1,0 +1,53 @@
+---
+title: Agent not found
+description: Fix Claude Code or Codex launch problems in cvforge.
+---
+
+cvforge needs to resolve the selected agent executable before it can start a workspace.
+
+## Symptoms
+
+You may see:
+
+- The agent status says **Not found on PATH**.
+- The workspace says cvforge failed to start the app.
+- The terminal exits before it is ready.
+
+## Fix from Settings
+
+<Steps>
+  <Step title="Open Settings">
+    Click the gear icon from **Your apps**.
+  </Step>
+  <Step title="Find Agents">
+    Review **Claude Code** and **Codex** status.
+  </Step>
+  <Step title="Set the path">
+    If an agent is not found, click **Set path...** and choose the executable.
+  </Step>
+  <Step title="Clear stale overrides">
+    If a saved override points to an old install, click **Clear**.
+  </Step>
+</Steps>
+
+## Fix from the error screen
+
+If an app fails to start, use **Locate manually...** on the error screen. If you already saved an override, try **Clear saved path** and start again.
+
+## Check from cvforge shell
+
+Open **Shell** from **Your apps** and run:
+
+```bash
+command -v claude && claude --version
+command -v codex && codex --version
+```
+
+On Windows:
+
+```powershell
+where.exe claude
+where.exe codex
+```
+
+If the commands fail, install or sign in to the agent CLI outside cvforge, then rescan agents in **Settings**.

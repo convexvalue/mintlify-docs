@@ -1,0 +1,51 @@
+---
+title: Create an app
+description: Name a cvforge app, choose an agent, and start building.
+---
+
+Create an app when you want a new chart, scanner, dashboard, or options workflow.
+
+## Create from Your apps
+
+<Steps>
+  <Step title="Open Your apps">
+    After sign-in, cvforge opens the **Your apps** dashboard.
+  </Step>
+  <Step title="Click New app">
+    Click **+ New app**.
+  </Step>
+  <Step title="Name the app">
+    Use a short name that describes the tool, such as `SPX term structure` or `earnings IV scanner`.
+  </Step>
+  <Step title="Choose an agent">
+    Click **Create with Codex** or **Create with Claude Code**.
+  </Step>
+</Steps>
+
+cvforge creates a local folder for the app, writes the starting files, and opens the workspace.
+
+## What to ask for
+
+Be concrete about the output you want. Include the symbol, metric, visual form, and controls.
+
+```text
+Build a live SPY gamma chart by strike. Show calls and puts as separate bars,
+add an expiration dropdown, and include the underlying price as a vertical line.
+```
+
+Good prompts usually mention:
+
+- The underlying, such as `SPY`, `AAPL`, or `I:SPX`.
+- The data fields, such as delta, gamma, implied volatility, open interest, or day volume.
+- The visual type, such as table, line chart, heatmap, surface, scatter plot, or scanner.
+- Any filters or controls.
+
+## App names and folders
+
+cvforge turns the app name into a local folder name. If a folder already exists, cvforge appends a number such as `-2`.
+
+The app list sorts by the most recently opened apps first.
+
+## Next steps
+
+After the workspace opens, continue with [Use the workspace](/apps/workspace).

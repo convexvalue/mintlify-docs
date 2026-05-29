@@ -1,0 +1,47 @@
+---
+title: Preview errors
+description: Use cvforge runtime error capture to fix generated apps.
+---
+
+The preview captures JavaScript errors and unhandled promise rejections from generated apps.
+
+## Error banner
+
+When an app throws, cvforge shows a banner above the preview. The banner includes:
+
+- The latest error message.
+- A **details** toggle.
+- A button to send the error to the agent.
+- A dismiss button.
+
+## Send the error to the agent
+
+In workspace mode, click **Tell Claude** or **Tell codex**. cvforge pastes a one-line summary into the agent terminal.
+
+In preview-only mode, click **Open code to fix** first. Then send the error to the agent.
+
+The full error stack is saved in the app folder at:
+
+```text
+.cvforge/runtime-errors.log
+```
+
+## Reload the preview
+
+Click the reload button in the preview header after the agent saves a fix.
+
+The preview also reloads automatically when files change.
+
+## Preview crashes
+
+If the preview renderer process exits, cvforge shows a **Preview crashed** banner. Click **Reload** to restart it.
+
+## Common causes
+
+- The app indexed into an empty array.
+- A hover or click handler assumed a chart point always had `customdata`.
+- A data request used the wrong `window.cvApi` signature.
+- A symbol returned no data.
+- A CDN script failed or changed behavior.
+
+Ask the agent to read `.cvforge/runtime-errors.log`, locate the source line in `index.html`, and add defensive rendering around the failing data shape.

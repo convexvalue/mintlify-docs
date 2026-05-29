@@ -1,0 +1,43 @@
+---
+title: Sign in
+description: Sign in to cvforge with an activation code or password.
+---
+
+cvforge supports activation-code sign-in and password sign-in. After you sign in, cvforge provisions a data API key and stores it locally.
+
+## Sign in with an activation code
+
+<Steps>
+  <Step title="Select Activation code">
+    On the sign-in screen, keep **Activation code** selected.
+  </Step>
+  <Step title="Enter your email">
+    Type your email address and submit the form.
+  </Step>
+  <Step title="Check your inbox">
+    cvforge sends a one-time code to that email address.
+  </Step>
+  <Step title="Enter the code">
+    Paste the activation code into cvforge and submit.
+  </Step>
+</Steps>
+
+## Sign in with a password
+
+Select **Password**, then choose **Sign in** or **Sign up**. Enter your email and password to continue.
+
+## What happens during sign-in
+
+cvforge stores three values in the local secret store:
+
+- A cvforge session token.
+- A ConvexValue data API key.
+- Your account email.
+
+Generated apps do not receive the raw API key in the browser. The preview uses a local proxy that attaches credentials server-side.
+
+## Sign out
+
+Open **Settings**, then click **Sign out**. Click again to confirm.
+
+Signing out removes local credentials from this machine. Apps remain on disk, but you need to sign in again before you can open previews that use data.

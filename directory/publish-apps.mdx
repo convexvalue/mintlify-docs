@@ -1,0 +1,48 @@
+---
+title: Publish apps
+description: Share one of your cvforge apps with other users.
+---
+
+Publish an app when you want other cvforge users to download and run a copy.
+
+## Publish from Your apps
+
+<Steps>
+  <Step title="Open the app menu">
+    From **Your apps**, hover over an app and open the menu.
+  </Step>
+  <Step title="Choose Publish to directory">
+    Click **Publish to directory...**.
+  </Step>
+  <Step title="Add a description">
+    Describe what the app shows. The description is optional and can be up to 280 characters.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**.
+  </Step>
+</Steps>
+
+## What gets uploaded
+
+cvforge uploads:
+
+- The app name.
+- The selected agent label.
+- The app description.
+- The app's `index.html`.
+
+cvforge does not upload:
+
+- Your API key.
+- Your session token.
+- `.mcp.json`.
+- `.codex/config.toml`.
+- `.claude/settings.json`.
+- `.cvforge/runtime-errors.log`.
+- Other local app state.
+
+When another user downloads the app, cvforge regenerates support files with that user's own credentials.
+
+## Update a published app
+
+If you change an app after publishing, publish the new version again when you want the directory copy to change.
