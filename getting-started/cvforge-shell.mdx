@@ -1,0 +1,63 @@
+---
+title: Use cvforge shell
+description: Open a cvforge-managed terminal to check agents and your shell environment.
+---
+
+cvforge shell is a terminal window for setup and troubleshooting.
+
+Use it when cvforge cannot find Claude Code or Codex, or when you want to check the command-line environment that cvforge can access.
+
+## Open cvforge shell
+
+<Steps>
+  <Step title="Open Your apps">
+    Go to **Your apps**.
+  </Step>
+  <Step title="Click Shell">
+    Click **Shell** in the dashboard header.
+  </Step>
+</Steps>
+
+cvforge opens a separate shell workspace.
+
+## Terminal tabs
+
+The shell workspace includes three tabs:
+
+- **Shell**: Opens your default shell in the cvforge shell workspace.
+- **Claude**: Launches Claude Code directly.
+- **Codex**: Launches Codex directly.
+
+Click the current tab again to restart that terminal profile.
+
+## Agent setup panel
+
+The side panel shows Claude Code and Codex status.
+
+Use the panel to:
+
+- Rescan all agents.
+- Run a version check in the shell.
+- Locate an agent executable manually.
+- Clear a saved path override.
+- Run `claude doctor` for Claude Code.
+
+On Windows, cvforge also offers Claude Code install command shortcuts.
+
+## Check commands manually
+
+On macOS and Linux, run:
+
+```bash
+command -v claude && claude --version
+command -v codex && codex --version
+```
+
+On Windows, run:
+
+```powershell
+where.exe claude
+where.exe codex
+```
+
+If these commands fail, install or sign in to the agent CLI outside cvforge, then rescan agents.

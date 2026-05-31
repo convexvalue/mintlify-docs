@@ -1,0 +1,70 @@
+---
+title: Save and restore checkpoints
+description: Save app checkpoints and restore earlier versions from the workspace.
+---
+
+cvforge checkpoints let you save and restore local app versions while you build.
+
+Checkpoints are Git commits inside the app directory. You do not need to install or configure Git.
+
+## Save a checkpoint
+
+<Steps>
+  <Step title="Open an app">
+    Open an app from **Your apps**.
+  </Step>
+  <Step title="Click Save checkpoint">
+    Click the save icon in the preview header.
+  </Step>
+  <Step title="Check the result">
+    cvforge shows **Saved** when it creates a checkpoint. It shows **No changes** when the app already matches the latest checkpoint.
+  </Step>
+</Steps>
+
+Save a checkpoint before you ask for a risky change, a large rewrite, or an alternate design.
+
+## Restore a checkpoint
+
+<Steps>
+  <Step title="Open checkpoint history">
+    Click the history icon in the preview header.
+  </Step>
+  <Step title="Choose a previous checkpoint">
+    Review the checkpoint time and message.
+  </Step>
+  <Step title="Click Restore">
+    Click **Restore**, then confirm.
+  </Step>
+</Steps>
+
+Restoring stops the active agent process, restores the selected app version, creates a restore commit, regenerates cvforge support files, and reloads the preview.
+
+If you were in workspace mode, cvforge starts a fresh agent session after the restore.
+
+## What checkpoints include
+
+Checkpoints capture your app code, especially `index.html`.
+
+cvforge excludes local credentials, generated support files, and runtime state:
+
+- `.mcp.json`
+- `.codex/`
+- `.claude/`
+- `.cvforge/`
+- `cv-bootstrap.js`
+- `AGENTS.md`
+- `CLAUDE.md`
+- `meta.json`
+- `node_modules/`
+
+cvforge also refuses to checkpoint a file if it contains your live API key.
+
+## Work with agents
+
+Agents can inspect checkpoint history with normal read-only Git commands such as:
+
+```bash
+git log --oneline
+```
+
+Let cvforge's checkpoint controls save and restore app state. Do not ask the agent to run history-moving commands unless you know you need them.
