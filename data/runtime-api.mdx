@@ -9,6 +9,8 @@ Generated apps call options data through `window.cvApi`.
   Use these exact signatures. Passing an object to `chain` instead of a symbol string throws a TypeError.
 </Warning>
 
+The browser never receives your API key. `window.cvApi` calls a same-origin local preview server, and cvforge adds credentials server-side.
+
 ## Chain
 
 Fetch the option chain for one underlying.
@@ -17,7 +19,7 @@ Fetch the option chain for one underlying.
 const data = await window.cvApi.chain("SPY");
 ```
 
-Pass a fields array to control the returned values:
+Pass a fields array to control the returned values. If you omit fields, cvforge uses the default chain fields.
 
 ```js
 const data = await window.cvApi.chain("SPY", [
@@ -32,6 +34,8 @@ const data = await window.cvApi.chain("SPY", [
 ```
 
 The chain response is grouped by expiration. Each strike row contains the strike price, call values, and put values in the requested field order.
+
+Use the same field order when you read call and put arrays.
 
 ## Screen
 
@@ -66,6 +70,21 @@ const result = await window.cvApi.screen({
 
 The screen response includes `columns`, `rows`, and `row_count`.
 
+Supported filter operators are:
+
+- `eq`
+- `ne`
+- `gt`
+- `gte`
+- `lt`
+- `lte`
+- `eq_field`
+- `ne_field`
+- `gt_field`
+- `gte_field`
+- `lt_field`
+- `lte_field`
+
 ## Query
 
 Run read-only SQL when `chain` or `screen` does not fit.
@@ -76,7 +95,96 @@ const rows = await window.cvApi.query(
 );
 ```
 
+Pass `maxRows` when you want cvforge to cap the response:
+
+```js
+const rows = await window.cvApi.query(
+  "SELECT * FROM options_snapshots",
+  100
+);
+```
+
 Prefer `chain` and `screen` for most apps. Use SQL for custom exploration or aggregations.
+
+## Ready event
+
+`cv-bootstrap.js` dispatches `cv-api-ready` after it installs `window.cvApi`:
+
+```js
+window.addEventListener("cv-api-ready", (event) => {
+  console.log(event.detail);
+});
+```
+
+Most apps do not need the event because `cv-bootstrap.js` loads before agent-written code.
+
+## Default chain fields
+
+When you omit fields from `chain`, cvforge requests:
+
+- `expiration_date`
+- `strike_price`
+- `contract_type`
+- `implied_volatility`
+- `delta`
+- `gamma`
+- `theta`
+- `vega`
+- `bid`
+- `ask`
+- `midpoint`
+- `open_interest`
+- `day_volume`
+- `underlying_price`
+
+## Available chain fields
+
+Use these field names in `chain` fields, `screen` columns, filters, and sort values:
+
+- `underlying_ticker`
+- `ticker`
+- `break_even_price`
+- `implied_volatility`
+- `open_interest`
+- `fair_market_value`
+- `day_change`
+- `day_change_percent`
+- `day_close`
+- `day_high`
+- `day_last_updated`
+- `day_low`
+- `day_open`
+- `day_previous_close`
+- `day_volume`
+- `day_vwap`
+- `contract_type`
+- `exercise_style`
+- `expiration_date`
+- `shares_per_contract`
+- `strike_price`
+- `delta`
+- `gamma`
+- `theta`
+- `vega`
+- `ask`
+- `ask_size`
+- `bid`
+- `bid_size`
+- `quote_last_updated`
+- `midpoint`
+- `quote_timeframe`
+- `trade_conditions`
+- `trade_exchange`
+- `trade_price`
+- `trade_sip_timestamp`
+- `trade_size`
+- `trade_timeframe`
+- `underlying_change_to_break_even`
+- `underlying_last_updated`
+- `underlying_price`
+- `underlying_symbol`
+- `underlying_timeframe`
+- `fetched_at`
 
 ## Defensive rendering
 

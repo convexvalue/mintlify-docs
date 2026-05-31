@@ -43,6 +43,7 @@
           "getting-started/quickstart",
           "getting-started/sign-in",
           "getting-started/agent-setup",
+          "getting-started/cvforge-shell",
           "getting-started/key-concepts"
         ]
       },
@@ -61,6 +62,7 @@
         "pages": [
           "apps/create-app",
           "apps/workspace",
+          "apps/checkpoints",
           "apps/prompts",
           "apps/manage-apps"
         ]

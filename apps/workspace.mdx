@@ -19,6 +19,8 @@ Use the preview header buttons to:
 - Open the preview in your external browser.
 - Open DevTools for the preview.
 - Reload the preview.
+- Save a checkpoint.
+- Open checkpoint history.
 - Hide or show the agent pane.
 
 When you hide the agent pane, cvforge stops the agent process. The app keeps running in preview-only mode.
@@ -31,6 +33,14 @@ The agent header includes:
 - **Session selector**: Start a new session, continue the latest session, or resume a specific session.
 
 Switching agents starts a fresh session because session history is agent-specific.
+
+## Checkpoints
+
+Use the save icon to save the current app state.
+
+Use the history icon to restore an earlier checkpoint. Restoring stops the active agent process, creates a restore commit, regenerates support files, and reloads the preview.
+
+See [Save and restore checkpoints](/apps/checkpoints).
 
 ## Reopen an app
 

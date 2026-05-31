@@ -35,6 +35,12 @@ When you open an existing app from **Your apps**, cvforge usually opens it in pr
 
 Click the sidebar button to show the code pane again.
 
+## Checkpoint
+
+A checkpoint is a saved app version. cvforge stores checkpoints as Git commits in the app directory.
+
+Use checkpoints to save a known-good state before larger changes. Restoring a checkpoint updates local app files and reloads the preview.
+
 ## Session
 
 A session is the agent's conversation history for an app. cvforge can continue the most recent session, start a new session, or resume a specific previous session.
@@ -46,6 +52,12 @@ If the latest session was modified within the last 7 days, cvforge tries to cont
 Generated apps call live US options data through `window.cvApi`. The browser does not receive your API key. A local preview server proxies requests and injects credentials.
 
 Agents can also inspect data during development through MCP tools.
+
+## Shell
+
+cvforge shell is a setup and troubleshooting workspace. It opens your default shell and can launch Claude Code or Codex directly.
+
+Use it to check whether agent CLIs are installed, rescan agent paths, or set a manual path override.
 
 ## Directory
 

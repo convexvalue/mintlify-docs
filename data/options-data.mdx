@@ -14,6 +14,13 @@ cvforge gives agents and generated apps two ways to reach the same data:
 
 The runtime API is exposed by `cv-bootstrap.js`, which cvforge adds to every app.
 
+Agents can use these MCP tools while building:
+
+- `get_chain(symbol, fields?)`
+- `screen({ columns, filters, sort?, limit? })`
+- `query_sql({ sql, max_rows? })`
+- `list_chain_fields()`
+
 ## Credentials
 
 Your API key is not available to browser code. Generated apps call a same-origin local preview server, and that server forwards requests with your credentials.
